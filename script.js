@@ -74,12 +74,15 @@ class ParoshPortfolio {
     }
 
     typewriterEffect() {
-        const missionText = document.getElementById('mission-text');
+        const missionTextContainer = document.getElementById('mission-text');
+        const missionText = missionTextContainer?.querySelector('.text');
         const missions = [
-            'Securing Digital Infrastructure through Ethical Hacking',
-            'Identifying Vulnerabilities before Attackers Exploit them',
-            'Building Robust Defense Systems for the Future',
-            'Penetration Testing for a Safer Cyber World'
+            'Securing Digital Infrastructure Through Ethical Hacking',
+            'Identifying Vulnerabilities Before Attackers Exploit Them',
+            'Building Robust Defense Systems For The Future',
+            'Penetration Testing For A Safer Cyber World',
+            'Think Like An Attacker, Defend Like A Guardian',
+            'Always Striving For Improvement and Innovation'
         ];
 
         let missionIndex = 0;
@@ -135,6 +138,11 @@ class ParoshPortfolio {
         if (targetSection) {
             this.scrollToSection(targetSection);
             this.updateActiveNav(targetSection);
+            if (history.pushState) {
+                history.pushState(null, '', `#${targetSection}`);
+            } else {
+                window.location.hash = `#${targetSection}`;
+            }
             const navMenu = document.getElementById('nav-menu');
             const hamburger = document.getElementById('hamburger-menu');
             navMenu?.classList.remove('active');
@@ -156,6 +164,11 @@ class ParoshPortfolio {
         const targetId = e.currentTarget.getAttribute('href')?.substring(1);
         if (targetId) {
             this.scrollToSection(targetId);
+            if (history.pushState) {
+                history.pushState(null, '', `#${targetId}`);
+            } else {
+                window.location.hash = `#${targetId}`;
+            }
         }
     }
 
@@ -208,6 +221,11 @@ class ParoshPortfolio {
 
         if (current && current !== this.currentSection) {
             this.updateActiveNav(current);
+            if (history.replaceState) {
+                history.replaceState(null, '', `#${current}`);
+            } else {
+                window.location.hash = `#${current}`;
+            }
         }
     }
 
