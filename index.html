@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/assets/terminal.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parosh | Ethical Hacker & Penetration Tester</title>
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <meta name="description"
+    content="Portfolio of Parosh, a penetration tester and ethical hacker specializing in web application security, network penetration testing, and red team operations." />
+  <meta name="keywords"
+    content="ethical hacking, penetration testing, pentester, bug bounty, red teaming, offensive security, web app security, network security, Kali Linux, Burp Suite, Nmap, SQLMap, OWASP Top 10, TryHackMe, Hack The Box, PortSwigger Labs, OSCP, CEH, vulnerability assessment" />
+  <meta name="author" content="Parosh" />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:title" content="Parosh | Ethical Hacker & Penetration Tester" />
+  <meta property="og:description" content="Penetration testing, web app security, network security, and red team operations." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://parosh.vercel.app/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Parosh",
+    "jobTitle": "Ethical Hacker & Penetration Tester",
+    "url": "https://parosh.vercel.app/",
+    "email": "mailto:parosh703@gmail.com",
+    "sameAs": [
+      "https://github.com/cypher-21",
+      "https://linkedin.com/in/parosh-sec",
+      "https://twitter.com/parosh_sec"
+    ]
+  }
+  </script>
+
+  <!-- Enhanced Font Loading for Cybersecurity Theme -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Optimized CSS -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <!-- Terminal Loading Screen -->
+  <div id="loading-screen">
+    <div class="terminal-window">
+      <div class="terminal-header">
+        <div class="terminal-buttons">
+          <span class="btn-close"></span>
+          <span class="btn-minimize"></span>
+          <span class="btn-maximize"></span>
+        </div>
+        <div class="terminal-title">parosh@dev:~$</div>
+      </div>
+      <div class="terminal-body">
+        <div class="loading-text">
+          <p><span class="prompt">parosh@sec:~$</span> <span class="command">./initialize_portfolio.sh</span></p>
+          <p>Loading ethical hacker portfolio...</p>
+          <p class="loading-dots">Scanning for vulnerabilities<span class="dots"></span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span class="terminal-prompt">root@</span><span class="username">parosh</span>
+      </div>
+      <ul class="nav-menu" id="nav-menu">
+        <li class="nav-item">
+          <a href="#home" class="nav-link" data-section="home">
+            <i class="fas fa-home"></i> /home
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#about" class="nav-link" data-section="about">
+            <i class="fas fa-user-secret"></i> /about
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#skills" class="nav-link" data-section="skills">
+            <i class="fas fa-shield-alt"></i> /skills
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#projects" class="nav-link" data-section="projects">
+            <i class="fas fa-bug"></i> /projects
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#certifications" class="nav-link" data-section="certifications">
+            <i class="fas fa-certificate"></i> /certs
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#contact" class="nav-link" data-section="contact">
+            <i class="fas fa-terminal"></i> /contact
+          </a>
+        </li>
+      </ul>
+      <div class="hamburger" id="hamburger-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main" role="main">
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="matrix-bg"></div>
+    <div class="hero-content container">
+      <div class="terminal-hero">
+        <div class="terminal-header">
+          <div class="terminal-buttons">
+            <span class="btn-close"></span>
+            <span class="btn-minimize"></span>
+            <span class="btn-maximize"></span>
+          </div>
+          <div class="terminal-title">parosh@sec:~$</div>
+        </div>
+        <div class="terminal-content">
+          <p><span class="prompt">parosh@sec:~$</span> <span class="command">whoami</span></p>
+          <p class="output">Ethical Hacker & Penetration Tester</p>
+          <p><span class="prompt">parosh@sec:~$</span> <span class="command">cat mission.txt</span></p>
+          <p class="output typing-text" id="mission-text"></p>
+          <p><span class="prompt">parosh@sec:~$</span> <span class="cursor">_</span></p>
+        </div>
+      </div>
+      <div class="social-links">
+        <a href="https://github.com/cypher-21" target="_blank" rel="noopener noreferrer" class="social-link">
+          <i class="fab fa-github"></i>
+        </a>
+        <a href="https://linkedin.com/in/parosh-sec" target="_blank" rel="noopener noreferrer" class="social-link">
+          <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="mailto:parosh703@gmail.com" class="social-link">
+          <i class="fas fa-envelope"></i>
+        </a>
+        <a href="https://twitter.com/parosh_sec" target="_blank" rel="noopener noreferrer" class="social-link">
+          <i class="fab fa-twitter"></i>
+        </a>
+      </div>
+      <div class="hero-ctas">
+        <a href="https://drive.usercontent.google.com/uc?id=1t6702Le5WcbogTTCgeKdLsvT0_Q1vNNB&export=download" class="cta-btn cta-primary" download>
+          <i class="fas fa-file-arrow-down"></i> Download Resume
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="prompt">parosh@sec:~$</span> cat /about/profile.txt
+        </h2>
+      </div>
+      <div class="about-content">
+        <div class="about-text">
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-title">parosh_profile.json</span>
+            </div>
+            <pre class="code-content">
+{
+  "name": "Parosh",
+  "role": "Ethical Hacker & Penetration Tester",
+  "experience": "Actively building hands-on Skills through Personal Projects and Labs ",
+  "specialization": [
+    "Penetration Testing",
+    "Web Application Security",
+    "Network Penetration Testing", 
+    "Red Team Operations"
+  ],
+  "philosophy": "Securing the digital world, one Vulnerability at a Time",
+  "approach": "Think like an Attacker, Defend like a Guardian",
+  "motto": "The Best Defense is a Good Offense"
+}
+            </pre>
+          </div>
+          <div class="about-description">
+            <p>I'm a cybersecurity enthusiast and penetration tester based in Gujarat, India. Passionate about ethical hacking, penetration testing, and bug bounty hunting.</p>
+
+            <p>My journey in cybersecurity began with a deep curiosity about how systems work and how they can be compromised. This curiosity has driven me to continuously learn and adapt to new threats and attack vectors in the ever-evolving digital landscape.</p>
+
+            <p>I constantly sharpen my offensive security skills through hands-on practice and stay updated with the latest security trends and vulnerabilities.</p>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="prompt">parosh@dev:~$</span> ls -la /skills/
+        </h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h3><i class="fas fa-bug"></i> Penetration Testing</h3>
+          <div class="skill-items">
+            <div class="skill-item">
+              <span class="skill-name">Web Application Testing</span>
+              <div class="skill-bar">
+                <div class="skill-progress" data-width="90"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <span class="skill-name">Network Penetration</span>
+              <div class="skill-bar">
+                <div class="skill-progress" data-width="85"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <span class="skill-name">Red Teamming</span>
+              <div class="skill-bar">
+                <div class="skill-progress" data-width="75"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <h3><i class="fas fa-tools"></i> Security Tools</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Burp Suite</span>
+            <span class="skill-tag">Nmap</span>
+            <span class="skill-tag">SQLMap</span>
+            <span class="skill-tag">Metasploit</span>
+            <span class="skill-tag">OWASP ZAP</span>
+            <span class="skill-tag">Nessus</span>
+            <span class="skill-tag">Kali Linux</span>
+            <span class="skill-tag">Wireshark</span>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <h3><i class="fas fa-code"></i> Programming</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Bash</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">PHP</span>
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">PowerShell</span>
+            <span class="skill-tag">C/C++</span>
+            <span class="skill-tag">Go</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="prompt">parosh@dev:~$</span> find /projects -name "*.pwned"
+        </h2>
+      </div>
+      <div class="projects-grid" id="projects-grid">
+        <!-- Projects will be dynamically loaded by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications Section -->
+  <section id="certifications" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">
+          Certifications &amp; Achievements
+        </h2>
+      </div>
+      <div class="achievements">
+        <h3><i class="fas fa-trophy"></i> Top 3% Globally – TryHackMe</h3>
+        <p>Ranked among the top global learners, showcasing advanced skills in ethical hacking, reconnaissance, and exploitation techniques.</p>
+
+        <h3><i class="fas fa-book-open"></i> Active Learner &amp; Practitioner</h3>
+        <p>Continuously building expertise through platforms like:</p>
+        <ul>
+          <li><i class="fas fa-flag"></i><a href="https://tryhackme.com/" target="_blank" rel="noopener noreferrer">TryHackMe</a> (Advanced labs &amp; CTFs)</li>
+          <li><i class="fas fa-cube"></i><a href="https://www.hackthebox.com/" target="_blank" rel="noopener noreferrer">Hack The Box</a> (Real-world pentesting scenarios)</li>
+          <li><i class="fas fa-book"></i><a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">PortSwigger Web Security Academy</a> (Web vulnerability deep dives)</li>
+        </ul>
+
+        <h3><i class="fas fa-graduation-cap"></i> Academic Excellence</h3>
+        <p>Maintaining a CGPA of 8.5+ throughout B.Tech, with a focus on cybersecurity, algorithms, and web technologies.</p>
+
+        <h3><i class="fas fa-tools"></i> Independent Tool Development</h3>
+        <p>Created multiple cybersecurity-focused tools including:</p>
+        <ul>
+          <li><i class="fas fa-shield-alt"></i><a href="https://github.com/cypher-21/SafeClick" target="_blank" rel="noopener noreferrer">SafeClick</a> – Browser extension for phishing protection (See Projects section for full details)</li>
+          <li><i class="fas fa-key"></i><a href="https://keyora.vercel.app" target="_blank" rel="noopener noreferrer">Keyora</a> – Cryptography &amp; Text Utility Toolkit</li>
+          <li><i class="fas fa-network-wired"></i><a href="https://github.com/cypher-21/GoPort" target="_blank" rel="noopener noreferrer">Custom Port Scanner</a> – Lightweight alternative to Nmap/RustScan</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="prompt">parosh@dev:~$</span> ./establish_connection.sh
+        </h2>
+      </div>
+      <div class="contact-content">
+        <div class="contact-info">
+          <div class="terminal-contact">
+            <div class="terminal-header">
+              <div class="terminal-buttons">
+                <span class="btn-close"></span>
+                <span class="btn-minimize"></span>
+                <span class="btn-maximize"></span>
+              </div>
+              <div class="terminal-title">secure_connection@parosh</div>
+            </div>
+            <div class="terminal-content">
+              <p><span class="prompt">parosh@dev:~$</span> <span class="command">netstat -contact</span></p>
+              <div class="contact-details">
+                <p><i class="fas fa-envelope"></i> parosh703@gmail.com</p>
+                <p><i class="fab fa-telegram"></i> @parosh_sec</p>
+                <p><i class="fas fa-map-marker-alt"></i> Location: Remote / Global</p>
+                <p><i class="fas fa-calendar"></i> Availability: Open for Projects</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form">
+          <form id="contact-form" action="https://formspree.io/f/xpwojpkb" method="POST">
+            <div class="form-group">
+              <input type="text" id="name" name="name" placeholder="Enter your name" required autocomplete="name">
+              <label for="name">Name</label>
+            </div>
+            <div class="form-group">
+              <input type="email" id="email" name="email" placeholder="Enter your email" required autocomplete="email">
+              <label for="email">Email</label>
+            </div>
+            <div class="form-group">
+              <select id="project-type" name="project-type" required>
+                <option value="">Select project type</option>
+                <option value="web-pentest">Web Application Penetration Test</option>
+                <option value="network-pentest">Network Penetration Test</option>
+                <option value="red-team">Red Team Assessment</option>
+                <option value="bug-bounty">Bug Bounty Collaboration</option>
+                <option value="security-audit">Security Audit</option>
+                <option value="other">Other</option>
+              </select>
+              <label for="project-type">Project Type</label>
+            </div>
+            <div class="form-group">
+              <textarea id="message" name="message" placeholder="Describe your security testing requirements" rows="5" required autocomplete="off"></textarea>
+              <label for="message">Message</label>
+            </div>
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;opacity:0;height:0;width:0;" />
+            <button type="submit" class="btn-submit">
+              <i class="fas fa-paper-plane"></i> Initialize Connection
+            </button>
+            <div id="contact-status" class="form-status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <p>&copy; 2025 Parosh - Ethical Hacker Portfolio. All rights reserved.</p>
+        <p>Built with <i class="fas fa-heart"></i> and <i class="fas fa-code"></i> | Securing the Digital World</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Optimized JavaScript -->
+  <script src="script.js"></script>
+</body>
+
+</html>
