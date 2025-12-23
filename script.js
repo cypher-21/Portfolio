@@ -292,7 +292,7 @@ class ParoshPortfolio {
                 tools: ['JavaScript', 'Chrome Extension APIs', 'PhishTank', 'URLHaus', 'OISD'],
                 impact: 'High',
                 links: [
-                    { text: 'Chrome Web Store', url: 'https://chromewebstore.google.com/detail/safeclick-website-trust-s/geambhbmldjldilgfjdepieenlpdlilk',  icon: 'fas fa-chrome' },
+                    { text: 'Chrome Web Store', url: 'https://chromewebstore.google.com/detail/safeclick-website-trust-s/geambhbmldjldilgfjdepieenlpdlilk', icon: 'fas fa-chrome' },
                     { text: 'Repository', url: 'https://github.com/cypher-21/SafeClick', icon: 'fas fa-code' }
                 ]
             },
@@ -307,6 +307,24 @@ class ParoshPortfolio {
                 links: [
                     { text: 'Live Demo', url: 'https://keyora.vercel.app', icon: 'fas fa-play' },
                     { text: 'Repository', url: 'https://github.com/cypher-21/Keyora', icon: 'fas fa-code' }
+                ]
+            },
+            {
+                title: 'HybridRecon X – Bug Bounty & Pentesting Framework',
+                type: 'Bug Bounty / Red Team Tooling',
+                status: 'high',
+                description: 'A smart recon platform that thinks before it attacks. Unlike traditional "spray-and-pray" tools, HybridRecon X implements Context-Aware Intelligence with fingerprinting, smart routing to specialized scanners, WAF-aware rate limiting, and stateful scan tracking for new asset detection.',
+                tags: ['Bug Bounty', 'Reconnaissance', 'Fingerprinting', 'WAF Detection', 'CMS Scanning', 'Smart Router'],
+                tools: ['Bash', 'Python', 'Docker', 'Nuclei', 'FFUF', 'Subfinder', 'HTTPX', 'WPScan', 'SQLMap', 'Amass'],
+                impact: 'High',
+                features: [
+                    'Fingerprint First - Identifies tech stack, CMS, WAF, and OS before attacking',
+                    'Smart Routing - Routes targets to specialized scanners based on detected technologies',
+                    'WAF-Aware - Automatically adjusts rate limits when Cloudflare/Akamai detected',
+                    'Stateful - Tracks scans over time, enables diffing for new asset detection'
+                ],
+                links: [
+                    { text: 'Repository', url: 'https://github.com/cypher-21/HybridReconX', icon: 'fas fa-code' }
                 ]
             },
             {
@@ -327,18 +345,6 @@ class ParoshPortfolio {
                     { text: 'Overview', url: '#', icon: 'fas fa-info-circle' },
                     { text: 'Repository', url: 'https://github.com/cypher-21/AI-WAF.git', icon: 'fas fa-code' }
                 ]
-            },
-            {
-                title: 'Custom Port Scanner',
-                type: 'Security Tooling',
-                status: 'medium',
-                description: 'Developed a lightweight, efficient port scanner alternative to Nmap/RustScan, focusing on usability and performance. Tech: Python (socket programming), Bash scripting.',
-                tags: ['Port Scanning', 'Networking', 'Security Tooling'],
-                tools: ['Python', 'Sockets', 'Bash'],
-                impact: 'Medium',
-                links: [
-                    { text: 'Repository', url: 'https://github.com/cypher-21/GoPort', icon: 'fas fa-code' }
-                ]
             }
         ];
 
@@ -357,7 +363,7 @@ class ParoshPortfolio {
         const card = document.createElement('div');
         card.className = 'project-card';
 
-        const linksHTML = project.links.map(link => 
+        const linksHTML = project.links.map(link =>
             `<a href="${link.url}" class="project-link" target="_blank" rel="noopener noreferrer"><i class="${link.icon}"></i> ${link.text}</a>`
         ).join('');
 
@@ -411,40 +417,40 @@ class ParoshPortfolio {
             body: new FormData(form),
             headers: { 'Accept': 'application/json' }
         })
-        .then(async (response) => {
-            if (response.ok) {
-                button.innerHTML = '<i class="fas fa-check"></i> Connection Established!';
-                button.style.background = 'linear-gradient(135deg, var(--accent-green), var(--accent-green))';
-                this.showNotification('Message sent successfully! Parosh will respond within 24 hours.', 'success');
-                if (statusEl) { statusEl.textContent = 'Message sent successfully! I will get back to you shortly.'; statusEl.className = 'form-status success'; }
-                setTimeout(() => {
-                    form.reset();
+            .then(async (response) => {
+                if (response.ok) {
+                    button.innerHTML = '<i class="fas fa-check"></i> Connection Established!';
+                    button.style.background = 'linear-gradient(135deg, var(--accent-green), var(--accent-green))';
+                    this.showNotification('Message sent successfully! Parosh will respond within 24 hours.', 'success');
+                    if (statusEl) { statusEl.textContent = 'Message sent successfully! I will get back to you shortly.'; statusEl.className = 'form-status success'; }
+                    setTimeout(() => {
+                        form.reset();
+                        button.innerHTML = originalText;
+                        button.disabled = false;
+                        button.style.background = '';
+                    }, 2000);
+                } else {
+                    let errorMsg = 'There was a problem submitting your message. Please try again later.';
+                    try {
+                        const data = await response.json();
+                        if (data && data.errors && data.errors.length) {
+                            errorMsg = data.errors.map(e => e.message).join(', ');
+                        }
+                    } catch (_) { }
+                    this.showNotification(errorMsg, 'info');
+                    if (statusEl) { statusEl.textContent = errorMsg; statusEl.className = 'form-status error'; }
                     button.innerHTML = originalText;
                     button.disabled = false;
                     button.style.background = '';
-                }, 2000);
-            } else {
-                let errorMsg = 'There was a problem submitting your message. Please try again later.';
-                try {
-                    const data = await response.json();
-                    if (data && data.errors && data.errors.length) {
-                        errorMsg = data.errors.map(e => e.message).join(', ');
-                    }
-                } catch(_) {}
-                this.showNotification(errorMsg, 'info');
-                if (statusEl) { statusEl.textContent = errorMsg; statusEl.className = 'form-status error'; }
+                }
+            })
+            .catch(() => {
+                this.showNotification('Network error. Please check your connection and try again.', 'info');
+                if (statusEl) { statusEl.textContent = 'Network error. Please check your connection and try again.'; statusEl.className = 'form-status error'; }
                 button.innerHTML = originalText;
                 button.disabled = false;
                 button.style.background = '';
-            }
-        })
-        .catch(() => {
-            this.showNotification('Network error. Please check your connection and try again.', 'info');
-            if (statusEl) { statusEl.textContent = 'Network error. Please check your connection and try again.'; statusEl.className = 'form-status error'; }
-            button.innerHTML = originalText;
-            button.disabled = false;
-            button.style.background = '';
-        });
+            });
     }
 
     showNotification(message, type = 'info') {
@@ -496,7 +502,7 @@ class ParoshPortfolio {
 
     throttle(func, limit) {
         let inThrottle;
-        return function() {
+        return function () {
             const args = arguments;
             const context = this;
             if (!inThrottle) {
