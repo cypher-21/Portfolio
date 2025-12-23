@@ -300,7 +300,7 @@ class ParoshPortfolio {
                 title: 'Keyora – Cryptography & Text Utility Toolkit',
                 type: 'Modern Web App for Crypto and Text Operations',
                 status: 'high',
-                description: 'A sleek, modern web application inspired by CyberChef, designed for cryptographic and text-based operations including hashing (MD5, SHA variants), classical ciphers (Vigenère, Caesar), and utilities for text analysis and encoding/decoding. Built to simplify cryptographic learning and testing through an intuitive, responsive UI.',
+                description: 'A sleek, modern web application, designed for cryptographic and text-based operations including hashing (MD5, SHA variants), classical ciphers (Vigenère, Caesar), and utilities for text analysis and encoding/decoding. Built to simplify cryptographic learning and testing through an intuitive, responsive UI.',
                 tags: ['Cryptography', 'Encoding/Decoding', 'Text Utilities', 'Learning Tool'],
                 tools: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'CryptoJS', 'Radix UI', 'Lucide Icons'],
                 impact: 'High',
