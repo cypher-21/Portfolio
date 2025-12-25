@@ -302,6 +302,12 @@ canvas {
     width: 100%;
 }
 
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
 /* Theme Toggle Button */
 .theme-toggle {
     background: transparent;
@@ -314,7 +320,6 @@ canvas {
     justify-content: center;
     cursor: pointer;
     transition: var(--transition);
-    margin-left: 20px;
     position: relative;
 }
 
@@ -1773,7 +1778,6 @@ h3 {
     .theme-toggle {
         width: 36px;
         height: 36px;
-        margin-left: 10px;
     }
 
     .theme-toggle i {
