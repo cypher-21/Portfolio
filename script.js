@@ -11,6 +11,7 @@ class ParoshPortfolio {
     }
 
     init() {
+        this.initTheme();
         this.bindEvents();
         this.loadingSequence();
         this.setupIntersectionObserver();
@@ -18,8 +19,22 @@ class ParoshPortfolio {
         this.typewriterEffect();
     }
 
+    initTheme() {
+        // Check for saved theme preference or default to dark
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+
+    toggleTheme() {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+    }
+
     bindEvents() {
         document.getElementById('hamburger-menu')?.addEventListener('click', this.toggleMobileMenu);
+        document.getElementById('theme-toggle')?.addEventListener('click', () => this.toggleTheme());
         document.querySelectorAll('.nav-link').forEach(link => {
             link.addEventListener('click', this.handleNavClick);
         });
@@ -29,7 +44,6 @@ class ParoshPortfolio {
         });
         window.addEventListener('scroll', this.throttle(this.handleScroll, 16));
         window.addEventListener('load', this.handleWindowLoad);
-        window.addEventListener('resize', this.debounce(this.handleResize, 250));
         window.addEventListener('hashchange', this.handleHashChange);
     }
 
@@ -76,6 +90,8 @@ class ParoshPortfolio {
     typewriterEffect() {
         const missionTextContainer = document.getElementById('mission-text');
         const missionText = missionTextContainer?.querySelector('.text');
+        if (!missionText) return;
+
         const missions = [
             'Securing Digital Infrastructure Through Ethical Hacking',
             'Identifying Vulnerabilities Before Attackers Exploit Them',
@@ -88,35 +104,45 @@ class ParoshPortfolio {
         let missionIndex = 0;
         let charIndex = 0;
         let isDeleting = false;
+        let lastTime = 0;
+        let delay = 0;
 
-        const type = () => {
+        const type = (timestamp) => {
+            if (!lastTime) lastTime = timestamp;
+            const elapsed = timestamp - lastTime;
+
+            if (elapsed < delay) {
+                requestAnimationFrame(type);
+                return;
+            }
+
+            lastTime = timestamp;
             const currentMission = missions[missionIndex];
 
             if (isDeleting) {
-                missionText.textContent = currentMission.substring(0, charIndex - 1);
                 charIndex--;
+                missionText.textContent = currentMission.substring(0, charIndex);
             } else {
-                missionText.textContent = currentMission.substring(0, charIndex + 1);
                 charIndex++;
+                missionText.textContent = currentMission.substring(0, charIndex);
             }
 
-            let typeSpeed = isDeleting ? 50 : 100;
-
+            // Set delay based on state
             if (!isDeleting && charIndex === currentMission.length) {
-                typeSpeed = 2000;
+                delay = 2000; // Pause at end
                 isDeleting = true;
             } else if (isDeleting && charIndex === 0) {
+                delay = 400; // Pause before next
                 isDeleting = false;
                 missionIndex = (missionIndex + 1) % missions.length;
-                typeSpeed = 500;
+            } else {
+                delay = isDeleting ? 30 : 60; // Faster typing
             }
 
-            setTimeout(type, typeSpeed);
+            requestAnimationFrame(type);
         };
 
-        if (missionText) {
-            setTimeout(type, 2000);
-        }
+        requestAnimationFrame(type);
     }
 
     toggleMobileMenu = () => {
@@ -233,9 +259,7 @@ class ParoshPortfolio {
         this.animateSkillBars();
     }
 
-    handleResize = () => {
-        // Handle responsive adjustments
-    }
+
 
     setupIntersectionObserver() {
         const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
@@ -292,8 +316,8 @@ class ParoshPortfolio {
                 tools: ['JavaScript', 'Chrome Extension APIs', 'PhishTank', 'URLHaus', 'OISD'],
                 impact: 'High',
                 links: [
-                    { text: 'Chrome Web Store', url: 'https://chromewebstore.google.com/detail/safeclick-website-trust-s/geambhbmldjldilgfjdepieenlpdlilk', icon: 'fas fa-chrome' },
-                    { text: 'Repository', url: 'https://github.com/cypher-21/SafeClick', icon: 'fas fa-code' }
+                    { text: 'Chrome Web Store', url: 'https://chromewebstore.google.com/detail/safeclick-website-trust-s/geambhbmldjldilgfjdepieenlpdlilk', icon: 'fab fa-chrome' },
+                    { text: 'Repository', url: 'https://github.com/cypher-21/SafeClick', icon: 'fab fa-github' }
                 ]
             },
             {
@@ -305,8 +329,8 @@ class ParoshPortfolio {
                 tools: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'CryptoJS', 'Radix UI', 'Lucide Icons'],
                 impact: 'High',
                 links: [
-                    { text: 'Live Demo', url: 'https://keyora.vercel.app', icon: 'fas fa-play' },
-                    { text: 'Repository', url: 'https://github.com/cypher-21/Keyora', icon: 'fas fa-code' }
+                    { text: 'Live Demo', url: 'https://keyora.vercel.app', icon: 'fas fa-external-link-alt' },
+                    { text: 'Repository', url: 'https://github.com/cypher-21/Keyora', icon: 'fab fa-github' }
                 ]
             },
             {
@@ -324,7 +348,7 @@ class ParoshPortfolio {
                     'Stateful - Tracks scans over time, enables diffing for new asset detection'
                 ],
                 links: [
-                    { text: 'Repository', url: 'https://github.com/cypher-21/HybridReconX', icon: 'fas fa-code' }
+                    { text: 'Repository', url: 'https://github.com/cypher-21/HybridReconX', icon: 'fab fa-github' }
                 ]
             },
             {
@@ -343,20 +367,166 @@ class ParoshPortfolio {
                 ],
                 links: [
                     { text: 'Overview', url: '#', icon: 'fas fa-info-circle' },
-                    { text: 'Repository', url: 'https://github.com/cypher-21/AI-WAF.git', icon: 'fas fa-code' }
+                    { text: 'Repository', url: 'https://github.com/cypher-21/AI-WAF.git', icon: 'fab fa-github' }
                 ]
             }
         ];
 
-        const projectsGrid = document.getElementById('projects-grid');
-        if (!projectsGrid) return;
+        const carousel = document.getElementById('projects-carousel');
+        if (!carousel) return;
 
-        projectsGrid.innerHTML = '';
+        // Store projects data and current index for carousel
+        this.projectsData = projectsData;
+        this.carouselIndex = 0;
+
+        // Create all project cards
+        carousel.innerHTML = '';
         projectsData.forEach((project, index) => {
             const projectCard = this.createProjectCard(project);
-            projectsGrid.appendChild(projectCard);
-            setTimeout(() => { projectCard.classList.add('animate-fadeInUp'); }, index * 100);
+            projectCard.classList.add('carousel-item');
+            projectCard.dataset.index = index;
+            carousel.appendChild(projectCard);
         });
+
+        // Initial carousel state
+        this.updateCarousel();
+
+        // Generate dot indicators
+        this.generateCarouselDots();
+
+        // Bind carousel navigation
+        this.bindCarouselEvents();
+    }
+
+    generateCarouselDots() {
+        const dotsContainer = document.getElementById('carousel-dots');
+        if (!dotsContainer || !this.projectsData) return;
+
+        dotsContainer.innerHTML = '';
+        this.projectsData.forEach((_, index) => {
+            const dot = document.createElement('button');
+            dot.className = 'carousel-dot' + (index === 0 ? ' active' : '');
+            dot.setAttribute('aria-label', `Go to project ${index + 1}`);
+            dot.dataset.index = index;
+            dot.addEventListener('click', () => this.goToSlide(index));
+            dotsContainer.appendChild(dot);
+        });
+    }
+
+    goToSlide(index) {
+        this.carouselIndex = index;
+        this.updateCarousel();
+        this.updateDots();
+    }
+
+    updateDots() {
+        const dots = document.querySelectorAll('.carousel-dot');
+        dots.forEach((dot, index) => {
+            dot.classList.toggle('active', index === this.carouselIndex);
+        });
+    }
+
+    updateCarousel() {
+        const carousel = document.getElementById('projects-carousel');
+        if (!carousel) return;
+
+        const cards = carousel.querySelectorAll('.carousel-item');
+        const total = cards.length;
+
+        cards.forEach((card, index) => {
+            // Remove all state classes
+            card.classList.remove('active', 'side-left', 'side-right', 'hidden');
+
+            // Calculate position relative to current index with wrapping
+            let diff = index - this.carouselIndex;
+            if (diff > total / 2) diff -= total;
+            if (diff < -total / 2) diff += total;
+
+            if (diff === 0) {
+                // Center card (active)
+                card.classList.add('active');
+            } else if (diff === -1) {
+                // Left side card (blurred background)
+                card.classList.add('side-left');
+            } else if (diff === 1) {
+                // Right side card (blurred background)
+                card.classList.add('side-right');
+            } else {
+                // Hidden cards
+                card.classList.add('hidden');
+            }
+        });
+
+        // Update dots
+        this.updateDots();
+    }
+
+    bindCarouselEvents() {
+        const prevBtn = document.querySelector('.carousel-prev');
+        const nextBtn = document.querySelector('.carousel-next');
+        const carousel = document.getElementById('projects-carousel');
+
+        // Arrow button clicks
+        prevBtn?.addEventListener('click', () => this.slideCarousel(-1));
+        nextBtn?.addEventListener('click', () => this.slideCarousel(1));
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            const projectsSection = document.getElementById('projects');
+            if (!projectsSection) return;
+
+            const rect = projectsSection.getBoundingClientRect();
+            const isInView = rect.top < window.innerHeight && rect.bottom > 0;
+
+            if (isInView) {
+                if (e.key === 'ArrowLeft') {
+                    this.slideCarousel(-1);
+                } else if (e.key === 'ArrowRight') {
+                    this.slideCarousel(1);
+                }
+            }
+        });
+
+        // Touch/swipe support
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        carousel?.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        carousel?.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const swipeThreshold = 50;
+
+            if (touchStartX - touchEndX > swipeThreshold) {
+                // Swipe left -> next
+                this.slideCarousel(1);
+            } else if (touchEndX - touchStartX > swipeThreshold) {
+                // Swipe right -> prev
+                this.slideCarousel(-1);
+            }
+        }, { passive: true });
+
+        // Click on side cards to navigate
+        carousel?.addEventListener('click', (e) => {
+            const card = e.target.closest('.carousel-item');
+            if (!card) return;
+
+            if (card.classList.contains('side-left')) {
+                this.slideCarousel(-1);
+            } else if (card.classList.contains('side-right')) {
+                this.slideCarousel(1);
+            }
+        });
+    }
+
+    slideCarousel(direction) {
+        const total = this.projectsData?.length || 0;
+        if (total === 0) return;
+
+        this.carouselIndex = (this.carouselIndex + direction + total) % total;
+        this.updateCarousel();
     }
 
     createProjectCard(project) {
