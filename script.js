@@ -13,6 +13,7 @@ class ParoshPortfolio {
         this.initTheme();
         this.bindEvents();
         this.setupIntersectionObserver();
+        this.setupNavObserver();
         this.generateProjects();
         this.initProjSlider();
         this.initCertSlider();
@@ -137,7 +138,6 @@ class ParoshPortfolio {
 
     handleScroll = () => {
         this.updateNavbarOnScroll();
-        this.updateActiveNavOnScroll();
     }
 
     updateNavbarOnScroll() {
@@ -151,29 +151,7 @@ class ParoshPortfolio {
         }
     }
 
-    updateActiveNavOnScroll() {
-        const sections = ['home', 'about', 'skills', 'projects', 'resources', 'certifications', 'contact'];
-        let current = '';
 
-        sections.forEach(sectionId => {
-            const element = document.getElementById(sectionId);
-            if (element) {
-                const rect = element.getBoundingClientRect();
-                if (rect.top <= 150 && rect.bottom >= 150) {
-                    current = sectionId;
-                }
-            }
-        });
-
-        if (current && current !== this.currentSection) {
-            this.updateActiveNav(current);
-            if (history.replaceState) {
-                history.replaceState(null, '', `#${current}`);
-            } else {
-                window.location.hash = `#${current}`;
-            }
-        }
-    }
 
     setupIntersectionObserver() {
         const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
@@ -190,9 +168,35 @@ class ParoshPortfolio {
         }, observerOptions);
 
         // Add opacity-0 class to elements we want to animate
-        document.querySelectorAll('.skill-category, .cert-card, .about-card, .achievement-card, .contact-info-card, .contact-form-card, .certifications-slider-container, .projects-slider-container, .resource-promo-card').forEach(el => {
+        document.querySelectorAll('.skill-category, .achievement-card, .about-card, .contact-info-card, .contact-form-card, .certifications-slider-container, .projects-slider-container, .resource-promo-card').forEach(el => {
             el.classList.add('opacity-0');
             this.observer.observe(el);
+        });
+    }
+
+    // Use IntersectionObserver to highlight the active nav link — zero scroll jank.
+    setupNavObserver() {
+        const sections = ['home', 'about', 'skills', 'projects', 'resources', 'certifications', 'contact'];
+        const navObserverOptions = {
+            rootMargin: '-40% 0px -55% 0px',
+            threshold: 0
+        };
+
+        this.navObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const sectionId = entry.target.id;
+                    this.updateActiveNav(sectionId);
+                    if (history.replaceState) {
+                        history.replaceState(null, '', `#${sectionId}`);
+                    }
+                }
+            });
+        }, navObserverOptions);
+
+        sections.forEach(sectionId => {
+            const el = document.getElementById(sectionId);
+            if (el) this.navObserver.observe(el);
         });
     }
 
@@ -371,6 +375,9 @@ class ParoshPortfolio {
         // Bind arrows
         document.getElementById('cert-prev')?.addEventListener('click', () => this.slideCert(-1));
         document.getElementById('cert-next')?.addEventListener('click', () => this.slideCert(1));
+
+        // Always start at slide 0 to keep JS state, dots, and HTML in sync
+        this.goToCertSlide(0);
     }
 
     slideCert(direction) {
