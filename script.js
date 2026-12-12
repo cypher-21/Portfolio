@@ -203,28 +203,9 @@ class ParoshPortfolio {
     generateProjects() {
         const projectsData = [
             {
-                title: 'VEXAR Professional',
-                type: 'Desktop HTTP proxy',
-                description: 'I built VEXAR to keep the evidence from a web audit in one place. Search HTTP history, compare an edited request with the original and save notes alongside the exchange.',
-                tools: ['HTTP/HTTPS', 'SQLite', 'Web security'],
-                links: [
-                    { text: 'Releases', url: 'https://github.com/cypher-21/Vexar-Professional/releases', icon: 'fas fa-download' },
-                    { text: 'Source Code', url: 'https://github.com/cypher-21/Vexar-Professional', icon: 'fab fa-github' }
-                ]
-            },
-            {
-                title: 'KeySec',
-                type: 'Cryptography and developer toolkit',
-                description: 'KeySec runs 317 tools across 16 categories in your browser. Combine steps such as decoding and hashing in a recipe without uploading the input to a server.',
-                tools: ['Next.js', 'TypeScript', 'React', 'Tailwind CSS'],
-                links: [
-                    { text: 'Live App', url: 'https://keysec.in/', icon: 'fas fa-external-link-alt' },
-                    { text: 'Source Code', url: 'https://github.com/cypher-21/Keysec', icon: 'fab fa-github' }
-                ]
-            },
-            {
-                title: 'SafeClick',
+                title: '🛡 SafeClick - Real-Time Web Threat Detection',
                 type: 'Phishing detection extension',
+                status: 'high',
                 description: 'SafeClick checks for lookalike characters, misspelled brand names and suspicious login forms. It warns you about potential phishing pages before you enter a password.',
                 tools: ['JavaScript', 'Chrome APIs', 'Manifest V3'],
                 links: [
@@ -233,8 +214,20 @@ class ParoshPortfolio {
                 ]
             },
             {
+                title: 'KeySec – Cryptography & Text Toolkit',
+                type: 'Cryptography and developer toolkit',
+                status: 'high',
+                description: 'KeySec runs 317 tools across 16 categories in your browser. Combine steps such as decoding and hashing in a recipe without uploading the input to a server.',
+                tools: ['Next.js', 'TypeScript', 'React', 'Tailwind CSS'],
+                links: [
+                    { text: 'Live App', url: 'https://keysec.in/', icon: 'fas fa-external-link-alt' },
+                    { text: 'Source Code', url: 'https://github.com/cypher-21/Keysec', icon: 'fab fa-github' }
+                ]
+            },
+            {
                 title: 'HybridRecon X',
                 type: 'Bug Bounty Framework',
+                status: 'high',
                 description: 'A Docker-based project that brings several command-line tools into one environment for authorized web security assessments.',
                 tools: ['Bash', 'Python', 'Docker', 'Nuclei', 'Subfinder', 'HTTPX'],
                 links: [
@@ -242,8 +235,17 @@ class ParoshPortfolio {
                 ]
             },
             {
+                title: 'Intelligent AI-WAF',
+                type: 'AI-driven Security Project',
+                status: 'ongoing',
+                description: 'An experimental web application firewall that combines rule-based filtering with anomaly detection to flag unusual web traffic.',
+                tools: ['Rule-based Engine', 'ML Models', 'Traffic Analysis', 'Real-time Logging'],
+                links: []
+            },
+            {
                 title: 'SentinelX',
                 type: 'AI Pentesting Assistant',
+                status: 'high',
                 description: 'An AI-powered assistant designed to streamline and augment penetration testing workflows, enhancing efficiency for security professionals during engagements.',
                 tools: ['Python', 'AI/ML'],
                 links: [
@@ -253,10 +255,22 @@ class ParoshPortfolio {
             {
                 title: 'stegoLSB',
                 type: 'Steganography Tool',
+                status: 'medium',
                 description: 'A Python steganography tool for securely hiding data within innocent-looking images and audio files using Least Significant Bit (LSB) encoding techniques.',
                 tools: ['Python', 'Steganography'],
                 links: [
                     { text: 'Source Code', url: 'https://github.com/cypher-21/stegoLSB', icon: 'fab fa-github' }
+                ]
+            },
+            {
+                title: 'VEXAR Professional',
+                type: 'Desktop HTTP proxy',
+                status: 'high',
+                description: 'I built VEXAR to keep the evidence from a web audit in one place. Search HTTP history, compare an edited request with the original and save notes alongside the exchange.',
+                tools: ['HTTP/HTTPS', 'SQLite', 'Web security'],
+                links: [
+                    { text: 'Releases', url: 'https://github.com/cypher-21/Vexar-Professional/releases', icon: 'fas fa-download' },
+                    { text: 'Source Code', url: 'https://github.com/cypher-21/Vexar-Professional', icon: 'fab fa-github' }
                 ]
             }
         ];
@@ -290,6 +304,7 @@ class ParoshPortfolio {
                     <h3 class="project-title">${project.title}</h3>
                     <div class="project-type">${project.type}</div>
                 </div>
+                <div class="project-status ${project.status}">${project.status}</div>
             </div>
             <p class="project-description">${project.description}</p>
             <div class="project-tools">
