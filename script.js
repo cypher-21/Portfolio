@@ -203,52 +203,47 @@ class ParoshPortfolio {
     generateProjects() {
         const projectsData = [
             {
-                title: '🛡 SafeClick - Real-Time Web Threat Detection',
-                type: 'Browser Extension Tool',
-                status: 'high',
-                description: 'Developed a Chrome extension that analyzes websites in real-time to determine their trust score. Detects phishing sites by using threat intelligence databases (PhishTank, URLHaus, OISD) and performs logic operations like domain pattern matching, HTTPS validation, and content security checks.',
-                tools: ['JavaScript', 'Chrome APIs', 'PhishTank', 'URLHaus'],
+                title: 'VEXAR Professional',
+                type: 'Desktop HTTP proxy',
+                description: 'I built VEXAR to keep the evidence from a web audit in one place. Search HTTP history, compare an edited request with the original and save notes alongside the exchange.',
+                tools: ['HTTP/HTTPS', 'SQLite', 'Web security'],
+                links: [
+                    { text: 'Releases', url: 'https://github.com/cypher-21/Vexar-Professional/releases', icon: 'fas fa-download' },
+                    { text: 'Source Code', url: 'https://github.com/cypher-21/Vexar-Professional', icon: 'fab fa-github' }
+                ]
+            },
+            {
+                title: 'KeySec',
+                type: 'Cryptography and developer toolkit',
+                description: 'KeySec runs 317 tools across 16 categories in your browser. Combine steps such as decoding and hashing in a recipe without uploading the input to a server.',
+                tools: ['Next.js', 'TypeScript', 'React', 'Tailwind CSS'],
+                links: [
+                    { text: 'Live App', url: 'https://keysec.in/', icon: 'fas fa-external-link-alt' },
+                    { text: 'Source Code', url: 'https://github.com/cypher-21/Keysec', icon: 'fab fa-github' }
+                ]
+            },
+            {
+                title: 'SafeClick',
+                type: 'Phishing detection extension',
+                description: 'SafeClick checks for lookalike characters, misspelled brand names and suspicious login forms. It warns you about potential phishing pages before you enter a password.',
+                tools: ['JavaScript', 'Chrome APIs', 'Manifest V3'],
                 links: [
                     { text: 'Chrome Web Store', url: 'https://chromewebstore.google.com/detail/safeclick-website-trust-s/geambhbmldjldilgfjdepieenlpdlilk', icon: 'fab fa-chrome' },
                     { text: 'Source Code', url: 'https://github.com/cypher-21/SafeClick', icon: 'fab fa-github' }
                 ]
             },
             {
-                title: 'KeySec – Cryptography & Text Toolkit',
-                type: 'Modern Web Application',
-                status: 'high',
-                description: 'A sleek, modern web application designed for cryptographic operations including hashing (MD5, SHA variants), classical ciphers (Vigenère, Caesar), and utilities for text encoding/decoding. Built to simplify cryptographic testing through an intuitive, responsive user interface.',
-                tools: ['Next.js 15', 'TypeScript', 'Tailwind', 'CryptoJS', 'Framer Motion'],
-                links: [
-                    { text: 'Live App', url: 'https://www.keysec.in', icon: 'fas fa-external-link-alt' },
-                    { text: 'Source Code', url: 'https://github.com/cypher-21/Keyora', icon: 'fab fa-github' }
-                ]
-            },
-            {
                 title: 'HybridRecon X',
                 type: 'Bug Bounty Framework',
-                status: 'high',
-                description: 'A context-aware smart recon platform that fingerprints targets before execution. Unlike traditional tools, it implements intelligent routing to specialized scanners based on detected technologies, incorporates WAF-aware rate limiting, and stateful tracking for ongoing attack surface detection.',
+                description: 'A Docker-based project that brings several command-line tools into one environment for authorized web security assessments.',
                 tools: ['Bash', 'Python', 'Docker', 'Nuclei', 'Subfinder', 'HTTPX'],
                 links: [
                     { text: 'Source Code', url: 'https://github.com/cypher-21/HybridReconX', icon: 'fab fa-github' }
                 ]
             },
             {
-                title: 'Intelligent AI-WAF',
-                type: 'AI-driven Security Project',
-                status: 'ongoing',
-                description: 'An AI-driven Web Application Firewall that augments traditional rule-based filtering with machine learning anomaly detection. It actively learns from live traffic patterns to detect zero-day exploits while minimizing false positives and maintaining low-latency threat mitigation.',
-                tools: ['Rule-based Engine', 'ML Models', 'Traffic Analysis', 'Real-time Logging'],
-                links: [
-                    { text: 'Overview', url: '#', icon: 'fas fa-info-circle' },
-                    { text: 'Source Code', url: 'https://github.com/cypher-21/AI-WAF', icon: 'fab fa-github' }
-                ]
-            },
-            {
                 title: 'SentinelX',
                 type: 'AI Pentesting Assistant',
-                status: 'high',
                 description: 'An AI-powered assistant designed to streamline and augment penetration testing workflows, enhancing efficiency for security professionals during engagements.',
                 tools: ['Python', 'AI/ML'],
                 links: [
@@ -258,7 +253,6 @@ class ParoshPortfolio {
             {
                 title: 'stegoLSB',
                 type: 'Steganography Tool',
-                status: 'medium',
                 description: 'A Python steganography tool for securely hiding data within innocent-looking images and audio files using Least Significant Bit (LSB) encoding techniques.',
                 tools: ['Python', 'Steganography'],
                 links: [
@@ -296,7 +290,6 @@ class ParoshPortfolio {
                     <h3 class="project-title">${project.title}</h3>
                     <div class="project-type">${project.type}</div>
                 </div>
-                <div class="project-status ${project.status}">${project.status}</div>
             </div>
             <p class="project-description">${project.description}</p>
             <div class="project-tools">
