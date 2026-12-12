@@ -1,499 +1,72 @@
-/**
- * Parosh - Cybersecurity Portfolio
- */
+const root = document.documentElement;
+const themeButton = document.getElementById('theme-toggle');
+const menuButton = document.getElementById('hamburger-menu');
+const menu = document.getElementById('nav-menu');
+const form = document.getElementById('contact-form');
 
-class ParoshPortfolio {
-    constructor() {
-        this.currentSection = 'home';
-        this.projects = [];
-        this.init();
-    }
+document.getElementById('year').textContent = new Date().getFullYear();
 
-    init() {
-        this.initTheme();
-        this.bindEvents();
-        this.setupIntersectionObserver();
-        this.setupNavObserver();
-        this.generateProjects();
-        this.initProjSlider();
-        this.initCertSlider();
-        this.setCopyrightYear();
-
-        // Handle initial hash routing
-        const initialHash = window.location.hash?.substring(1);
-        if (initialHash) {
-            setTimeout(() => {
-                this.scrollToSection(initialHash);
-                this.updateActiveNav(initialHash);
-            }, 100);
-        } else {
-            // Trigger animation for home section immediately
-            this.animateOnLoad();
-        }
-    }
-
-    initTheme() {
-        const savedTheme = localStorage.getItem('theme') || 'dark';
-        document.documentElement.setAttribute('data-theme', savedTheme);
-    }
-
-    toggleTheme() {
-        const currentTheme = document.documentElement.getAttribute('data-theme');
-        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-        document.documentElement.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
-    }
-
-    setCopyrightYear() {
-        const yearElement = document.getElementById('year');
-        if (yearElement) {
-            yearElement.textContent = new Date().getFullYear();
-        }
-    }
-
-    bindEvents() {
-        document.getElementById('hamburger-menu')?.addEventListener('click', this.toggleMobileMenu);
-        document.getElementById('theme-toggle')?.addEventListener('click', () => this.toggleTheme());
-        document.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', this.handleNavClick);
-        });
-        document.getElementById('contact-form')?.addEventListener('submit', this.handleFormSubmit);
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', this.smoothScroll);
-        });
-        window.addEventListener('scroll', this.throttle(this.handleScroll, 16));
-        window.addEventListener('hashchange', this.handleHashChange);
-    }
-
-    toggleMobileMenu = () => {
-        const navMenu = document.getElementById('nav-menu');
-        const hamburger = document.getElementById('hamburger-menu');
-        navMenu?.classList.toggle('active');
-        hamburger?.classList.toggle('active');
-        if (navMenu?.classList.contains('active')) {
-            document.body.classList.add('menu-open');
-        } else {
-            document.body.classList.remove('menu-open');
-        }
-    }
-
-    handleNavClick = (e) => {
-        e.preventDefault();
-        const targetSection = e.currentTarget.getAttribute('href')?.substring(1);
-        if (targetSection) {
-            this.scrollToSection(targetSection);
-            this.updateActiveNav(targetSection);
-            if (history.pushState) {
-                history.pushState(null, '', `#${targetSection}`);
-            } else {
-                window.location.hash = `#${targetSection}`;
-            }
-
-            // Close mobile menu if open
-            const navMenu = document.getElementById('nav-menu');
-            const hamburger = document.getElementById('hamburger-menu');
-            navMenu?.classList.remove('active');
-            hamburger?.classList.remove('active');
-            document.body.classList.remove('menu-open');
-        }
-    }
-
-    scrollToSection(sectionId) {
-        const element = document.getElementById(sectionId);
-        if (element) {
-            const offsetTop = element.offsetTop - 70;
-            window.scrollTo({ top: offsetTop, behavior: 'smooth' });
-        }
-    }
-
-    smoothScroll = (e) => {
-        const targetId = e.currentTarget.getAttribute('href')?.substring(1);
-        if (targetId && document.getElementById(targetId)) {
-            e.preventDefault();
-            this.scrollToSection(targetId);
-            if (history.pushState) {
-                history.pushState(null, '', `#${targetId}`);
-            } else {
-                window.location.hash = `#${targetId}`;
-            }
-        }
-    }
-
-    handleHashChange = () => {
-        const targetId = window.location.hash?.substring(1);
-        if (targetId) {
-            this.scrollToSection(targetId);
-            this.updateActiveNav(targetId);
-        }
-    }
-
-    updateActiveNav(activeSection) {
-        document.querySelectorAll('.nav-link').forEach(link => {
-            link.classList.remove('active');
-        });
-        const activeLink = document.querySelector(`[data-section="${activeSection}"]`);
-        activeLink?.classList.add('active');
-        this.currentSection = activeSection;
-    }
-
-    handleScroll = () => {
-        this.updateNavbarOnScroll();
-    }
-
-    updateNavbarOnScroll() {
-        const navbar = document.getElementById('navbar');
-        if (navbar) {
-            if (window.scrollY > 20) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        }
-    }
-
-
-
-    setupIntersectionObserver() {
-        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
-        this.observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const element = entry.target;
-                    element.classList.add('animate-fade-in-up');
-                    element.classList.remove('opacity-0');
-                    // Unobserve after animating once
-                    this.observer.unobserve(element);
-                }
-            });
-        }, observerOptions);
-
-        // Add opacity-0 class to elements we want to animate
-        document.querySelectorAll('.skill-category, .achievement-card, .about-card, .contact-info-card, .contact-form-card, .certifications-slider-container, .projects-slider-container, .resource-promo-card').forEach(el => {
-            el.classList.add('opacity-0');
-            this.observer.observe(el);
-        });
-    }
-
-    // Use IntersectionObserver to highlight the active nav link — zero scroll jank.
-    setupNavObserver() {
-        const sections = ['home', 'about', 'skills', 'projects', 'resources', 'certifications', 'contact'];
-        const navObserverOptions = {
-            rootMargin: '-40% 0px -55% 0px',
-            threshold: 0
-        };
-
-        this.navObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const sectionId = entry.target.id;
-                    this.updateActiveNav(sectionId);
-                    if (history.replaceState) {
-                        history.replaceState(null, '', `#${sectionId}`);
-                    }
-                }
-            });
-        }, navObserverOptions);
-
-        sections.forEach(sectionId => {
-            const el = document.getElementById(sectionId);
-            if (el) this.navObserver.observe(el);
-        });
-    }
-
-    generateProjects() {
-        const projectsData = [
-            {
-                title: '🛡 SafeClick - Real-Time Web Threat Detection',
-                type: 'Phishing detection extension',
-                status: 'high',
-                description: 'SafeClick checks for lookalike characters, misspelled brand names and suspicious login forms. It warns you about potential phishing pages before you enter a password.',
-                tools: ['JavaScript', 'Chrome APIs', 'Manifest V3'],
-                links: [
-                    { text: 'Chrome Web Store', url: 'https://chromewebstore.google.com/detail/safeclick-website-trust-s/geambhbmldjldilgfjdepieenlpdlilk', icon: 'fab fa-chrome' },
-                    { text: 'Source Code', url: 'https://github.com/cypher-21/SafeClick', icon: 'fab fa-github' }
-                ]
-            },
-            {
-                title: 'KeySec – Cryptography & Text Toolkit',
-                type: 'Cryptography and developer toolkit',
-                status: 'high',
-                description: 'KeySec runs 317 tools across 16 categories in your browser. Combine steps such as decoding and hashing in a recipe without uploading the input to a server.',
-                tools: ['Next.js', 'TypeScript', 'React', 'Tailwind CSS'],
-                links: [
-                    { text: 'Live App', url: 'https://keysec.in/', icon: 'fas fa-external-link-alt' },
-                    { text: 'Source Code', url: 'https://github.com/cypher-21/Keysec', icon: 'fab fa-github' }
-                ]
-            },
-            {
-                title: 'HybridRecon X',
-                type: 'Bug Bounty Framework',
-                status: 'high',
-                description: 'A Docker-based project that brings several command-line tools into one environment for authorized web security assessments.',
-                tools: ['Bash', 'Python', 'Docker', 'Nuclei', 'Subfinder', 'HTTPX'],
-                links: [
-                    { text: 'Source Code', url: 'https://github.com/cypher-21/HybridReconX', icon: 'fab fa-github' }
-                ]
-            },
-            {
-                title: 'Intelligent AI-WAF',
-                type: 'AI-driven Security Project',
-                status: 'ongoing',
-                description: 'An experimental web application firewall that combines rule-based filtering with anomaly detection to flag unusual web traffic.',
-                tools: ['Rule-based Engine', 'ML Models', 'Traffic Analysis', 'Real-time Logging'],
-                links: []
-            },
-            {
-                title: 'SentinelX',
-                type: 'AI Pentesting Assistant',
-                status: 'high',
-                description: 'An AI-powered assistant designed to streamline and augment penetration testing workflows, enhancing efficiency for security professionals during engagements.',
-                tools: ['Python', 'AI/ML'],
-                links: [
-                    { text: 'Source Code', url: 'https://github.com/cypher-21/SentinelX', icon: 'fab fa-github' }
-                ]
-            },
-            {
-                title: 'stegoLSB',
-                type: 'Steganography Tool',
-                status: 'medium',
-                description: 'A Python steganography tool for securely hiding data within innocent-looking images and audio files using Least Significant Bit (LSB) encoding techniques.',
-                tools: ['Python', 'Steganography'],
-                links: [
-                    { text: 'Source Code', url: 'https://github.com/cypher-21/stegoLSB', icon: 'fab fa-github' }
-                ]
-            },
-            {
-                title: 'VEXAR Professional',
-                type: 'Desktop HTTP proxy',
-                status: 'high',
-                description: 'I built VEXAR to keep the evidence from a web audit in one place. Search HTTP history, compare an edited request with the original and save notes alongside the exchange.',
-                tools: ['HTTP/HTTPS', 'SQLite', 'Web security'],
-                links: [
-                    { text: 'Releases', url: 'https://github.com/cypher-21/Vexar-Professional/releases', icon: 'fas fa-download' },
-                    { text: 'Source Code', url: 'https://github.com/cypher-21/Vexar-Professional', icon: 'fab fa-github' }
-                ]
-            }
-        ];
-
-        const grid = document.getElementById('projects-slider');
-        if (!grid) return;
-
-        grid.innerHTML = '';
-        projectsData.forEach((project, index) => {
-            const slide = document.createElement('div');
-            slide.className = `project-slide ${index === 0 ? 'active' : ''}`;
-            const projectCard = this.createProjectCard(project);
-            slide.appendChild(projectCard);
-            grid.appendChild(slide);
-        });
-    }
-
-    createProjectCard(project) {
-        const card = document.createElement('div');
-        card.className = 'project-card'; 
-
-        const linksHTML = project.links.map(link =>
-            `<a href="${link.url}" class="project-link" target="_blank" rel="noopener noreferrer"><i class="${link.icon}"></i> ${link.text}</a>`
-        ).join('');
-
-        const toolsHTML = project.tools.map(tool => `<span class="project-tool">${tool}</span>`).join('');
-
-        card.innerHTML = `
-            <div class="project-header">
-                <div>
-                    <h3 class="project-title">${project.title}</h3>
-                    <div class="project-type">${project.type}</div>
-                </div>
-                <div class="project-status ${project.status}">${project.status}</div>
-            </div>
-            <p class="project-description">${project.description}</p>
-            <div class="project-tools">
-                ${toolsHTML}
-            </div>
-            <div class="project-footer">
-                ${linksHTML}
-            </div>
-        `;
-
-        return card;
-    }
-
-    // Projects Slider Logic
-    initProjSlider() {
-        this.projSlides = document.querySelectorAll('.project-slide');
-        this.projCurrentSlide = 0;
-        
-        const dotsContainer = document.getElementById('proj-dots');
-        if (dotsContainer && this.projSlides.length > 0) {
-            dotsContainer.innerHTML = '';
-            this.projSlides.forEach((_, index) => {
-                const dot = document.createElement('button');
-                dot.className = `slider-dot ${index === 0 ? 'active' : ''}`;
-                dot.setAttribute('aria-label', `Go to project ${index + 1}`);
-                dot.addEventListener('click', () => this.goToProjSlide(index));
-                dotsContainer.appendChild(dot);
-            });
-        }
-
-        // Bind arrows
-        document.getElementById('proj-prev')?.addEventListener('click', () => this.slideProj(-1));
-        document.getElementById('proj-next')?.addEventListener('click', () => this.slideProj(1));
-    }
-
-    slideProj(direction) {
-        const total = this.projSlides.length;
-        if (total === 0) return;
-        this.goToProjSlide((this.projCurrentSlide + direction + total) % total);
-    }
-
-    goToProjSlide(index) {
-        if (!this.projSlides || this.projSlides.length === 0) return;
-        
-        // Update active class on slides
-        this.projSlides.forEach((slide, i) => {
-            slide.classList.toggle('active', i === index);
-        });
-        
-        // Update active class on dots
-        const dots = document.querySelectorAll('#proj-dots .slider-dot');
-        dots.forEach((dot, i) => {
-            dot.classList.toggle('active', i === index);
-        });
-        
-        this.projCurrentSlide = index;
-    }
-
-    // Certifications Slider Logic
-    initCertSlider() {
-        this.certSlides = document.querySelectorAll('.cert-slide');
-        this.certCurrentSlide = 0;
-
-        const dotsContainer = document.getElementById('cert-dots');
-        if (dotsContainer && this.certSlides.length > 0) {
-            dotsContainer.innerHTML = '';
-            this.certSlides.forEach((_, index) => {
-                const dot = document.createElement('button');
-                dot.className = `slider-dot ${index === 0 ? 'active' : ''}`;
-                dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
-                dot.addEventListener('click', () => this.goToCertSlide(index));
-                dotsContainer.appendChild(dot);
-            });
-        }
-
-        // Bind arrows
-        document.getElementById('cert-prev')?.addEventListener('click', () => this.slideCert(-1));
-        document.getElementById('cert-next')?.addEventListener('click', () => this.slideCert(1));
-
-        // Always start at slide 0 to keep JS state, dots, and HTML in sync
-        this.goToCertSlide(0);
-    }
-
-    slideCert(direction) {
-        const total = this.certSlides.length;
-        if (total === 0) return;
-        this.goToCertSlide((this.certCurrentSlide + direction + total) % total);
-    }
-
-    goToCertSlide(index) {
-        if (!this.certSlides || this.certSlides.length === 0) return;
-
-        // Update active class on slides
-        this.certSlides.forEach((slide, i) => {
-            slide.classList.toggle('active', i === index);
-        });
-
-        // Update active class on dots
-        const dots = document.querySelectorAll('#cert-dots .slider-dot');
-        dots.forEach((dot, i) => {
-            dot.classList.toggle('active', i === index);
-        });
-
-        this.certCurrentSlide = index;
-    }
-
-    handleFormSubmit = (e) => {
-        e.preventDefault();
-        const form = e.target;
-        const formData = new FormData(form);
-        const data = Object.fromEntries(formData);
-
-        const button = form.querySelector('.btn-submit');
-        const originalText = button.innerHTML;
-        const statusEl = document.getElementById('contact-status');
-
-        if (statusEl) {
-            statusEl.textContent = '';
-            statusEl.className = 'form-status';
-        }
-
-        button.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Sending...';
-        button.disabled = true;
-
-        fetch(form.action, {
-            method: 'POST',
-            body: new FormData(form),
-            headers: { 'Accept': 'application/json' }
-        })
-            .then(async (response) => {
-                if (response.ok) {
-                    button.innerHTML = '<i class="fas fa-check"></i> Sent Successfully';
-                    if (statusEl) {
-                        statusEl.textContent = 'Message sent successfully! I will get back to you shortly.';
-                        statusEl.className = 'form-status success';
-                    }
-                    setTimeout(() => {
-                        form.reset();
-                        button.innerHTML = originalText;
-                        button.disabled = false;
-                    }, 3000);
-                } else {
-                    let errorMsg = 'There was a problem submitting your message. Please try again later.';
-                    try {
-                        const data = await response.json();
-                        if (data && data.errors && data.errors.length) {
-                            errorMsg = data.errors.map(e => e.message).join(', ');
-                        }
-                    } catch (_) { }
-                    if (statusEl) {
-                        statusEl.textContent = errorMsg;
-                        statusEl.className = 'form-status error';
-                    }
-                    button.innerHTML = originalText;
-                    button.disabled = false;
-                }
-            })
-            .catch(() => {
-                if (statusEl) {
-                    statusEl.textContent = 'Network error. Please check your connection and try again.';
-                    statusEl.className = 'form-status error';
-                }
-                button.innerHTML = originalText;
-                button.disabled = false;
-            });
-    }
-
-    animateOnLoad() {
-        const elements = document.querySelectorAll('.hero-text-content');
-        elements.forEach((el, index) => {
-            el.classList.add('animate-fade-in-up');
-        });
-    }
-
-    throttle(func, limit) {
-        let inThrottle;
-        return function () {
-            const args = arguments;
-            const context = this;
-            if (!inThrottle) {
-                func.apply(context, args);
-                inThrottle = true;
-                setTimeout(() => inThrottle = false, limit);
-            }
-        }
-    }
+function setTheme(theme) {
+    root.dataset.theme = theme;
+    themeButton.setAttribute('aria-checked', String(theme === 'dark'));
+    themeButton.title = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
 }
 
-// Initialize the application
-document.addEventListener('DOMContentLoaded', () => {
-    new ParoshPortfolio();
+let initialTheme = 'light';
+try {
+    if (localStorage.getItem('theme') === 'dark') initialTheme = 'dark';
+} catch { /* Storage may be disabled. */ }
+setTheme(initialTheme);
+themeButton.addEventListener('click', () => {
+    setTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
+    try { localStorage.setItem('theme', root.dataset.theme); } catch { /* Session only. */ }
+});
+
+function setMenu(open) {
+    menu.classList.toggle('open', open);
+    menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.textContent = open ? 'Close' : 'Menu';
+}
+
+menuButton.addEventListener('click', () => {
+    const open = !menu.classList.contains('open');
+    setMenu(open);
+    if (open) menu.querySelector('a').focus({ preventScroll: true });
+});
+document.addEventListener('click', event => {
+    if (event.target !== menuButton && menu.classList.contains('open')) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.classList.contains('open')) {
+        setMenu(false);
+        menuButton.focus();
+    }
+});
+menu.closest('nav').addEventListener('focusout', event => {
+    if (!event.currentTarget.contains(event.relatedTarget)) setMenu(false);
+});
+
+form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = form.querySelector('button[type="submit"]');
+    const status = document.getElementById('contact-status');
+    const label = button.textContent;
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    status.textContent = '';
+    try {
+        const response = await fetch(form.action, {
+            method: 'POST',
+            headers: { Accept: 'application/json' },
+            body: new FormData(form)
+        });
+        if (!response.ok) throw new Error('Submission failed');
+        form.reset();
+        status.textContent = 'Message sent. Thanks for getting in touch.';
+    } catch {
+        status.textContent = 'Could not send your message. Please try again or email parosh703@gmail.com.';
+    } finally {
+        button.disabled = false;
+        button.textContent = label;
+    }
 });
